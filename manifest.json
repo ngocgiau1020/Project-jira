@@ -1,0 +1,10 @@
+{
+    "manifest_version": 3,
+    "name": "Tool to create list jira",
+    "version": "1.0",
+    "description": "Một công cụ tùy chỉnh để tạo JIRA task.",
+    "action": {},
+    "background": {
+        "service_worker": "background.js"
+    }
+}

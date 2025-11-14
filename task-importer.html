@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Importer and Classifier</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Task Importer & Classifier</h1>
+            <p>Paste your tasks, let AI classify them, refine the details, and export as JSON</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="taskInput">Paste Your Tasks (one per line):</label>
+                <textarea id="taskInput"
+                    placeholder="Fix the login button error&#10;Add dark mode toggle&#10;Improve page loading speed&#10;Create user dashboard&#10;Debug payment gateway issue"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div class="input-group">
+                    <label for="sprintInput">Sprint:</label>
+                    <input type="text" id="sprintInput" value="ready"
+                        style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color 0.3s ease;">
+                </div>
+
+                <div class="input-group">
+                    <label for="labelInput">Label:</label>
+                    <input type="text" id="labelInput" value="tgiau"
+                        style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color 0.3s ease;">
+                </div>
+            </div>
+
+            <button class="btn" id="analyzeTasksBtn">Analyze Tasks</button>
+        </div>
+
+        <div class="tasks-section" id="tasksSection">
+            <div class="section-title">
+                <div class="task-counter" id="taskCounter"></div>
+                <div>Review and Edit Your Tasks</div>
+            </div>
+            <div class="task-list" id="taskList"></div>
+        </div>
+
+        <div class="actions" id="actions">
+            <button class="btn secondary" id="cancelTasksBtn">Cancel</button>
+            <button class="btn verify-btn" id="showVerifyBtn">Verify</button>
+            <button class="btn" id="createTasksBtn">Create</button>
+        </div>
+
+        <div class="output-section" id="outputSection">
+            <button class="copy-btn" id="copyBtn" style="display: none;">
+                📋 Copy JSON
+            </button>
+            <div class="section-title">Generated JSON Output</div>
+            <pre class="json-output" id="jsonOutput"></pre>
+        </div>
+    </div>
+
+    <script src="task-importer.js"></script>
+
+    <!-- Verify Modal -->
+    <div id="verifyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔍 Verify Tasks Before Creation</h2>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="verifyModalBody">
+                <!-- Tasks will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary" id="modalCloseFooterBtn">Close</button>
+                <button class="btn" id="modalProceedBtn">Proceed to Create</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
